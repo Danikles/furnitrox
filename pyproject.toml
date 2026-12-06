@@ -1,0 +1,42 @@
+[project]
+name = "furnitrox"
+version = "0.2.0"
+description = "Interior design of a real flat in 3D, driven by an AI agent: MCP server + browser viewer"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["interior design", "floor plan", "3d", "mcp", "claude", "three.js"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = [
+    "ruamel.yaml>=0.18",
+    "mcp>=2.3,<3",
+    "resvg-py>=0.5",
+]
+
+[project.scripts]
+furnitrox = "furnitrox.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["furnitrox"]
+
+[tool.hatch.build.targets.sdist]
+include = ["furnitrox", "examples", "tests", "README.md", "LICENSE"]
+
+[tool.uv]
+# Use the operating system's certificate store: works behind company proxies that inspect TLS.
+system-certs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

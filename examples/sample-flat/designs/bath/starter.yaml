@@ -1,0 +1,7 @@
+title: "Starter – bathtub, WC and basin"
+saved: '2026-01-10 10:00'
+summary: Bathtub along the back wall, wall-hung WC on the right, basin with a mirror on the left.
+items:
+  - {id: bathtub, type: bathtub, label: Bathtub 170 × 75, at: [850, 375]}
+  - {id: toilet, type: toilet, label: WC, at: [1920, 1300], rot: -90}
+  - {id: vanity, type: vanity, label: Basin, at: [230, 1500], rot: 90, params: {w: 600}}

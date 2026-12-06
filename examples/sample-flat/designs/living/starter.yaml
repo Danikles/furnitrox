@@ -1,0 +1,56 @@
+title: "Starter – sofa facing the TV wall, table for four"
+saved: '2026-01-10 10:00'
+summary: >-
+  Sofa with its back to the dining area, TV on the left wall, a table for four by the side window
+  and a straight kitchen along the inner wall.
+rationale:
+  - The sofa back separates the living and dining zones without a wall.
+  - 660 mm path between the sofa and the dining table; the balcony door swings freely.
+  - The table gets daylight from the side window.
+notes: Kitchen layout is a typical 3 m run with a tall fridge unit; sizes are standard, not measured.
+items:
+  # kitchen along the inner wall (y = 0)
+  - id: kitchen-base
+    type: cabinet_run
+    label: Kitchen
+    at: [2300, 0]
+    params:
+      fronts: [{w: 600, kind: drawers, n: 3}, {w: 900, kind: door, n: 2}, {w: 600, kind: appliance}, {w: 950, kind: drawers, n: 3}]
+      color: white_matt
+  - id: countertop
+    type: countertop
+    label: Worktop
+    at: [2300, 0]
+    elev: 870
+    params: {w: 3050, d: 620, color: oak_solid, sink: {x: 1200}, hob: {x: 2500}}
+  - id: kitchen-wall
+    type: cabinet_run
+    label: Wall cabinets
+    at: [2300, 0]
+    elev: 1450
+    params: {depth: 350, height: 720, plinth: 0, color: white_matt, fronts: [{w: 1200, kind: door, n: 2}, {w: 600, kind: open}, {w: 1250, kind: door, n: 2}]}
+  - id: fridge
+    type: cabinet_run
+    label: Fridge
+    at: [5350, 0]
+    params: {height: 2400, color: white_matt, fronts: [{w: 600, kind: appliance}]}
+  # dining
+  - {id: table, type: dining_table_rect, label: Dining table 140, at: [4500, 2400], params: {w: 1400, d: 850}}
+  - {id: chair-1, type: chair, label: Chair, at: [4150, 1780]}
+  - {id: chair-2, type: chair, label: Chair, at: [4850, 1780]}
+  - {id: chair-3, type: chair, label: Chair, at: [4150, 3020], rot: 180}
+  - {id: chair-4, type: chair, label: Chair, at: [4850, 3020], rot: 180}
+  - {id: pendant, type: pendant, label: Pendant, at: [4500, 2400], params: {drop_to: 1500}}
+  # living
+  - {id: sofa, type: sofa, label: Sofa 240, at: [2650, 2400], rot: -90}
+  - {id: rug, type: rug, label: Rug, at: [1450, 2400], rot: 90, params: {w: 2400, d: 1800, color: rug_olive}}
+  - {id: coffee-table, type: coffee_table_round, label: Coffee table, at: [1350, 2400]}
+  - id: tv-unit
+    type: cabinet_run
+    label: TV unit
+    at: [0, 3300]
+    rot: 90
+    elev: 250
+    params: {depth: 420, height: 420, plinth: 0, handle: none, color: oak_solid, fronts: [{w: 900, kind: drawers, n: 1}, {w: 900, kind: drawers, n: 1}]}
+  - {id: tv, type: tv, label: TV, at: [30, 2400], rot: 90, elev: 950, params: {inches: 55}}
+  - {id: plant, type: plant, label: Plant, at: [350, 3850]}

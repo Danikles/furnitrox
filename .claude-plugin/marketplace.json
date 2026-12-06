@@ -1,0 +1,13 @@
+{
+  "name": "furnitrox",
+  "description": "furnitrox: design the interior of your flat in 3D with Claude.",
+  "owner": { "name": "Danikles" },
+  "plugins": [
+    {
+      "name": "furnitrox",
+      "source": "./",
+      "description": "Interior design of a real flat in 3D: rooms from a floor plan, furniture versions as YAML, floor plans and 3D stills, browser viewer with version compare.",
+      "version": "0.2.0"
+    }
+  ]
+}
