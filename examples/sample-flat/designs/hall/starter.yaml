@@ -1,0 +1,10 @@
+title: "Starter – slim shoe cabinet and mirror"
+saved: '2026-01-10 10:00'
+summary: A slim shoe cabinet beside the bathroom door and a tall mirror by the bedroom door; the doors stay free.
+items:
+  - id: shoes
+    type: cabinet_run
+    label: Shoes
+    at: [1480, 0]
+    params: {depth: 300, height: 1100, plinth: 60, color: white_matt, fronts: [{w: 300, kind: door, n: 1}]}
+  - {id: mirror, type: wall_art, label: Mirror, at: [2200, 1050], rot: 180, elev: 600, params: {w: 360, h: 1300, color: '#cfd8dc'}}

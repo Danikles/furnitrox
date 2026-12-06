@@ -1,0 +1,53 @@
+title: "Proposal – corner sofa and a round table"
+saved: '2026-01-12 18:30'
+summary: >-
+  A sofa with a chaise turned towards the window, the TV on the left wall, and a round table that
+  frees the path to the balcony.
+rationale:
+  - The chaise end gives a lying place without a second sofa.
+  - A round table (Ø 1100) is easier to walk around in a narrow dining zone.
+  - Wider path from the hall to the balcony door.
+items:
+  - id: kitchen-base
+    type: cabinet_run
+    label: Kitchen
+    at: [2300, 0]
+    params:
+      fronts: [{w: 600, kind: drawers, n: 3}, {w: 900, kind: door, n: 2}, {w: 600, kind: appliance}, {w: 950, kind: drawers, n: 3}]
+      color: white_matt
+  - id: countertop
+    type: countertop
+    label: Worktop
+    at: [2300, 0]
+    elev: 870
+    params: {w: 3050, d: 620, color: oak_solid, sink: {x: 1200}, hob: {x: 2500}}
+  - id: kitchen-wall
+    type: cabinet_run
+    label: Wall cabinets
+    at: [2300, 0]
+    elev: 1450
+    params: {depth: 350, height: 720, plinth: 0, color: white_matt, fronts: [{w: 1200, kind: door, n: 2}, {w: 600, kind: open}, {w: 1250, kind: door, n: 2}]}
+  - id: fridge
+    type: cabinet_run
+    label: Fridge
+    at: [5350, 0]
+    params: {height: 2400, color: white_matt, fronts: [{w: 600, kind: appliance}]}
+  - {id: table, type: dining_table_round, label: Round table Ø110, at: [4650, 2100], params: {dia: 1100}}
+  - {id: chair-1, type: chair, label: Chair, at: [4650, 1250]}
+  - {id: chair-2, type: chair, label: Chair, at: [4650, 2950], rot: 180}
+  - {id: chair-3, type: chair, label: Chair, at: [3800, 2100], rot: 90}
+  - {id: chair-4, type: chair, label: Chair, at: [5500, 2100], rot: -90}
+  - {id: pendant, type: pendant, label: Pendant, at: [4650, 2100], params: {drop_to: 1500, dia: 600}}
+  - {id: sofa, type: sofa, label: Corner sofa, at: [2500, 2500], rot: -90, params: {w: 2600, chaise: 1600, chaise_side: right, color: linen_sand}}
+  - {id: rug, type: rug, label: Rug, at: [1300, 2500], params: {w: 1600, round: true, color: rug_olive}}
+  - {id: coffee-table, type: coffee_table_round, label: Coffee table, at: [1300, 2500], params: {dia: 700}}
+  - id: tv-unit
+    type: cabinet_run
+    label: TV unit
+    at: [0, 3400]
+    rot: 90
+    elev: 250
+    params: {depth: 420, height: 420, plinth: 0, handle: none, color: oak_solid, fronts: [{w: 900, kind: drawers, n: 1}, {w: 900, kind: drawers, n: 1}]}
+  - {id: tv, type: tv, label: TV, at: [30, 2500], rot: 90, elev: 950, params: {inches: 55}}
+  - {id: armchair, type: armchair, label: Armchair, at: [1000, 1150], rot: 160}
+  - {id: plant, type: plant, label: Plant, at: [350, 3850]}

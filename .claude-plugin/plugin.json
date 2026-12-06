@@ -1,0 +1,46 @@
+{
+  "name": "furnitrox",
+  "version": "0.2.0",
+  "description": "Interior design of a real flat in 3D: the agent models the rooms from a floor plan and furnishes them as YAML versions; furnitrox checks them, draws floor plans and renders 3D stills, and you watch and compare versions in a browser viewer.",
+  "author": {
+    "name": "Danikles"
+  },
+  "homepage": "https://github.com/Danikles/furnitrox",
+  "repository": "https://github.com/Danikles/furnitrox",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "interior design",
+    "floor plan",
+    "3d",
+    "furniture",
+    "apartment",
+    "mcp"
+  ],
+  "mcpServers": {
+    "furnitrox": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--no-dev",
+        "--quiet",
+        "furnitrox",
+        "mcp"
+      ],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv"
+      }
+    }
+  },
+  "network": {
+    "hosts": [
+      "127.0.0.1",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "github.com",
+      "objects.githubusercontent.com"
+    ]
+  }
+}

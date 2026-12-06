@@ -1,0 +1,76 @@
+# A made-up two-room flat to try furnitrox with (furnitrox serve -w examples/sample-flat).
+# Millimetres; every room has its own coordinates (x right, y down) and `origin` on the flat plan.
+#
+#   y=0     +-- bath --+------- bedroom -------+
+#           |          |                        |
+#   y=2500  +-- hall --+                        |
+#   y=3700  +--------- living + kitchen --------+
+#   y=7900  +---------- windows, balcony -------+
+name: Sample flat
+lang: en
+rooms:
+  living:
+    name: Living room + kitchen
+    area: 24.99
+    origin: [0, 3700]
+    poly: [[0, 0], [5950, 0], [5950, 4200], [0, 4200]]
+    walls: [150, 300, 300, 300]
+    openings:
+      - {edge: 0, kind: opening, at: [400, 1800], head: 2100, stub: 1200}     # to the hall
+      - {edge: 1, kind: window, at: [1200, 2800], sill: 600, head: 2400}
+      - {edge: 2, kind: window, at: [4400, 5600], sill: 500, head: 2400}
+      - {edge: 2, kind: glass_door, at: [3500, 4400], hinge: a, head: 2400}  # balcony
+      - {edge: 2, kind: window, at: [700, 2300], sill: 900, head: 2400}
+    loggia: {x: [3000, 5950], y: [4500, 5900]}
+    lights: [[1500, 2400], [4500, 1300], [4500, 3300]]
+    cameras:
+      From the hall: {pos: [1100, 350, 1600], look: [3600, 4000, 1000], fov: 66}
+      Towards the kitchen: {pos: [800, 3800, 1600], look: [4600, 300, 1100], fov: 64}
+      From the balcony door: {pos: [3950, 3850, 1600], look: [1500, 600, 1100], fov: 64}
+    hints:
+      - {rect: [0, -1200, 2200, 1050], label: hall}
+      - {rect: [3000, 4500, 2950, 1400], label: balcony}
+
+  bedroom:
+    name: Bedroom
+    area: 12.78
+    origin: [2350, 0]
+    poly: [[0, 0], [3600, 0], [3600, 3550], [0, 3550]]
+    walls: [300, 300, 150, 150]
+    openings:
+      - {edge: 0, kind: window, at: [900, 2700], sill: 850, head: 2350}
+      - {edge: 3, kind: door, at: [2600, 3450], hinge: b}
+    cameras:
+      From the door: {pos: [400, 3000, 1600], look: [3000, 1200, 900], fov: 66}
+      By the window: {pos: [900, 350, 1600], look: [2800, 3100, 1000], fov: 66}
+    hints:
+      - {rect: [-1300, 2500, 1150, 1050], label: hall}
+
+  bath:
+    name: Bathroom
+    area: 5.28
+    origin: [0, 0]
+    poly: [[0, 0], [2200, 0], [2200, 2400], [0, 2400]]
+    walls: [300, 150, 100, 300]
+    floor: tiles_grey
+    openings:
+      - {edge: 2, kind: door, at: [700, 1500], hinge: a}
+    cameras:
+      From the door: {pos: [1100, 2200, 1600], look: [900, 300, 800], fov: 72}
+    hints:
+      - {rect: [0, 2500, 2200, 700], label: hall}
+
+  hall:
+    name: Hall
+    area: 2.31
+    origin: [0, 2500]
+    poly: [[0, 0], [2200, 0], [2200, 1050], [0, 1050]]
+    walls: [100, 150, 150, 300]
+    openings:
+      - {edge: 3, kind: door, at: [100, 1000], hinge: a, color: anthracite, head: 2100}   # entrance
+      - {edge: 0, kind: door, at: [700, 1500], hinge: a, swing: out}                     # bathroom
+      - {edge: 1, kind: door, at: [100, 950], hinge: b, swing: out}                      # bedroom
+      - {edge: 2, kind: opening, at: [400, 1800], head: 2100}                            # living room
+    lights: [[1100, 525]]
+    cameras:
+      From the entrance: {pos: [350, 550, 1600], look: [2200, 700, 1200], fov: 70}

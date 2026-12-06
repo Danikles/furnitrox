@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>furnitrox</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/",
+        "three/jsm/": "./vendor/three/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <!-- rooms -->
+  <aside id="side">
+    <div class="brand">furnitrox <span id="flat-name"></span></div>
+    <div class="side-label" data-t="rooms"></div>
+    <nav id="list"></nav>
+  </aside>
+
+  <!-- stage: renders or live 3D -->
+  <main id="stage">
+    <div class="bar">
+      <div class="picker">
+        <button id="ver" class="ver-btn" data-tt="switchVersion"><span class="ver-k" data-t="version"></span><span id="ver-name"></span><i class="chev"></i></button>
+        <div id="ver-menu" class="menu hidden"></div>
+      </div>
+      <div class="spacer"></div>
+      <div class="picker hidden" id="cmp-wrap">
+        <div class="cmp-ctl">
+          <button id="cmp-btn" class="btn cmp-btn" data-tt="compareTitle"><span class="cmp-ico"></span><span id="cmp-text"></span><i class="chev"></i></button>
+          <button id="cmp-off" class="cmp-off hidden" data-tt="compareOff">✕</button>
+        </div>
+        <div id="cmp-menu" class="menu right hidden"></div>
+      </div>
+      <div class="seg" id="mode">
+        <button data-mode="renders" class="on" data-t="renders"></button>
+        <button data-mode="3d">3D</button>
+      </div>
+      <div class="seg" id="light">
+        <button data-light="day" class="on" data-t="day"></button>
+        <button data-light="evening" data-t="evening"></button>
+      </div>
+    </div>
+
+    <section id="renders" class="view">
+      <div id="shot">
+        <div id="shot-frame">
+          <img id="img-a" alt="">
+          <img id="img-b" alt="" class="hidden">
+          <div id="divider" class="divider hidden"><span></span></div>
+          <div class="chip tl" id="shot-name"></div>
+          <div class="chip tag bl hidden" id="tag-b"></div>
+          <div class="chip tag br-tag hidden" id="tag-a"></div>
+          <button class="chip br" id="to3d" data-t="open3d"></button>
+          <div id="busy" class="hidden"><i></i></div>
+          <div id="empty" class="hidden"></div>
+        </div>
+      </div>
+      <div id="strip"></div>
+    </section>
+
+    <section id="live" class="view hidden">
+      <canvas id="c"></canvas>
+      <div class="float">
+        <div class="seg" id="nav">
+          <button data-nav="orbit" class="on" data-t="orbit"></button>
+          <button data-nav="walk" data-t="walk"></button>
+        </div>
+        <select id="views"></select>
+      </div>
+      <div class="hint" id="hint"></div>
+    </section>
+  </main>
+
+  <!-- floor plan, always visible -->
+  <aside id="planpane">
+    <div class="bar">
+      <b data-t="plan"></b>
+      <div class="spacer"></div>
+      <span class="plan-note hidden" id="plan-note" data-t="planNote"></span>
+    </div>
+    <div id="plan">
+      <div id="plan-a" class="plan-layer"></div>
+      <div id="plan-b" class="plan-layer hidden"></div>
+      <div id="plan-divider" class="divider hidden"><span></span></div>
+      <div class="chip tag tl hidden" id="plan-tag-b"></div>
+      <div class="chip tag tr hidden" id="plan-tag-a"></div>
+    </div>
+    <div class="plan-foot">
+      <span id="plan-hint"></span>
+      <button class="link hidden" id="refs" data-t="references"></button>
+    </div>
+  </aside>
+
+  <div id="toast"></div>
+  <div id="modal" class="hidden">
+    <img id="modal-img" alt="">
+    <div id="modal-cap"></div>
+    <div id="modal-nav" class="hidden"><button id="modal-prev">‹</button><button id="modal-next">›</button></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

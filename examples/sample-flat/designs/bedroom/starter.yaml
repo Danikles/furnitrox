@@ -1,0 +1,21 @@
+title: "Starter – bed against the outer wall, desk by the window"
+saved: '2026-01-10 10:00'
+summary: >-
+  Double bed with its head on the outer wall, a 2 m wardrobe opposite the window and a desk in the
+  daylight next to it.
+rationale:
+  - 650 mm between the bed and the wardrobe fronts, 700 mm to the window wall.
+  - The desk gets light from the side.
+items:
+  - {id: bed, type: bed, label: Bed 160 × 200, at: [2550, 1500], rot: -90, params: {w: 1600, throw: linen_sage}}
+  - {id: nightstand-1, type: nightstand, label: Nightstand, at: [3375, 450], rot: -90}
+  - {id: nightstand-2, type: nightstand, label: Nightstand, at: [3375, 2550], rot: -90}
+  - id: wardrobe
+    type: wardrobe
+    label: Wardrobe
+    at: [3600, 3550]
+    rot: 180
+    params: {fronts: [{w: 1000, kind: door, n: 2}, {w: 1000, kind: door, n: 2}]}
+  - {id: desk, type: desk, label: Desk, at: [325, 1200], rot: 90, params: {w: 1200, d: 650}}
+  - {id: desk-chair, type: chair, label: Desk chair, at: [900, 1200], rot: -90}
+  - {id: art, type: wall_art, label: Picture, at: [3600, 1050], rot: -90, elev: 1250, params: {w: 900, h: 600}}
